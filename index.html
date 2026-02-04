@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olala! Payment Dashboard 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2A4A;--navy2:#2D4A7A;--bg:#F4F6F9;--white:#fff;--border:#E8ECF1;--muted:#8896A6;--green:#2E7D32;--greenL:#66BB6A;--red:#C62828;--orange:#E65100;--blue:#1565C0;--blueL:#4472C4;--purple:#5E35B1;--cRent:#2E7D32;--cMort:#1565C0;--cSF:#5E35B1;--ptColor:#006600;--grColor:#0D5EAF;--esColor:#C60B1E}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--navy);min-height:100vh;overflow-x:hidden}
+.header{background:linear-gradient(135deg,var(--navy),var(--navy2));padding:20px 28px 0;color:#fff}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px}
+.brand{font-size:11px;font-weight:600;letter-spacing:2.5px;opacity:0.5;margin-bottom:4px}
+.header h1{font-size:22px;font-weight:700}
+.header .sub{font-size:12px;opacity:0.45;margin-top:3px}
+.header-actions{display:flex;gap:10px;align-items:center}
+.btn-add{padding:9px 18px;border-radius:8px;border:none;background:var(--greenL);color:#fff;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit}
+.rent-toggle{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;user-select:none}
+.toggle-track{width:36px;height:20px;border-radius:10px;background:rgba(255,255,255,0.2);position:relative;transition:background 0.2s}
+.toggle-track.on{background:var(--greenL)}
+.toggle-knob{width:16px;height:16px;border-radius:8px;background:#fff;position:absolute;top:2px;left:2px;transition:left 0.2s}
+.toggle-track.on .toggle-knob{left:18px}
+.tabs{display:flex;gap:4px;margin-top:16px}
+.tab-btn{padding:8px 18px;border-radius:8px 8px 0 0;border:none;cursor:pointer;font-size:13px;font-weight:600;background:transparent;color:rgba(255,255,255,0.5);font-family:inherit;transition:all 0.2s}
+.tab-btn.active{background:var(--bg);color:var(--navy)}
+.tab-btn:hover:not(.active){color:rgba(255,255,255,0.8)}
+.tab-icon{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:6px}
+.toolbar{padding:10px 28px;background:var(--white);border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search-input{flex:0 1 280px;padding:8px 12px;border-radius:8px;border:1px solid #ddd;font-size:13px;font-family:inherit;color:var(--navy);outline:none}
+.filter-wrap{position:relative}
+.filter-btn{padding:8px 14px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer;font-size:12px;font-weight:600;font-family:inherit;color:#666;display:flex;align-items:center;gap:6px}
+.filter-btn.active{background:#EBF3FF;border-color:var(--blueL);color:var(--blue)}
+.filter-dd{position:absolute;top:calc(100% + 4px);left:0;background:#fff;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,0.15);border:1px solid #eee;padding:6px 0;min-width:200px;z-index:200;display:none}
+.filter-dd.open{display:block}
+.filter-dd button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 16px;border:none;background:none;cursor:pointer;font-size:13px;font-family:inherit;color:#444;text-align:left}
+.filter-dd button:hover{background:var(--bg)}
+.filter-dd button.sel{color:var(--blue);font-weight:700;background:#EBF3FF}
+.filter-dd .cnt{margin-left:auto;font-size:11px;color:#bbb}
+.counter{margin-left:auto;font-size:12px;color:var(--muted)}
+.content{padding:20px 28px 40px;transition:margin-right 0.3s}
+.content.panel-open{margin-right:42%}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--white);border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.05);border:1px solid var(--border);border-top:3px solid var(--blueL)}
+.kpi-label{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:5px}
+.kpi-val{font-size:22px;font-weight:700;color:var(--navy)}
+.kpi-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.country-group{margin-bottom:10px;background:var(--white);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.05);border:1px solid var(--border);overflow:hidden}
+.country-hdr{display:flex;align-items:center;gap:10px;padding:12px 18px;cursor:pointer;user-select:none;transition:background 0.15s}
+.country-hdr:hover{background:#F8F9FB}
+.country-bar{width:4px;border-radius:2px;align-self:stretch;flex-shrink:0}
+.country-name{font-size:15px;font-weight:700;flex:1}
+.country-stats{display:flex;gap:18px}
+.cs-item{text-align:right}
+.cs-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;font-weight:600}
+.cs-val{font-size:13px;font-weight:700}
+.chevron{font-size:12px;color:var(--muted);transition:transform 0.25s;width:18px;text-align:center}
+.chevron.open{transform:rotate(180deg)}
+.country-body{display:none;border-top:1px solid var(--border)}
+.country-body.open{display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{padding:9px 10px;color:var(--muted);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:0.5px;text-align:left;background:#F8F9FB;border-bottom:1px solid var(--border);white-space:nowrap}
+th.r{text-align:right}
+tbody td{padding:9px 10px;border-bottom:1px solid #f5f5f5}
+tbody tr{cursor:pointer;transition:background 0.1s}
+tbody tr:hover{background:#F0F5FF}
+tfoot td{padding:10px;font-weight:700;font-size:12px;background:#F0F3F7;border-top:2px solid #ddd}
+.cat-badge{padding:3px 10px;border-radius:16px;font-size:10px;font-weight:700;display:inline-block}
+.cat-rent{background:#E8F5E9;color:var(--cRent)}
+.cat-mort{background:#E3F2FD;color:var(--cMort)}
+.cat-sf{background:#EDE7F6;color:var(--cSF)}
+.cat-done{background:#F5F5F5;color:#999}
+.progress-wrap{display:flex;flex-direction:column;gap:2px}
+.progress-text{font-size:11px;font-weight:700;color:var(--navy)}
+.progress-text span{color:var(--muted);font-weight:400}
+.progress-bar{height:4px;background:#E8ECF1;border-radius:2px;overflow:hidden;width:70px}
+.progress-fill{height:100%;border-radius:2px}
+.remaining{font-size:11px;color:#5A6B7F}
+.remaining b{font-weight:700;color:var(--orange)}
+.mini-chart{width:100px;height:32px;display:block}
+.grand-total{background:var(--navy);border-radius:12px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;color:#fff;margin-top:6px}
+.gt-label{font-weight:700;font-size:14px}
+.gt-stats{display:flex;gap:22px}
+.gt-item-lbl{font-size:9px;opacity:0.5;text-transform:uppercase;letter-spacing:0.5px}
+.gt-item-val{font-size:15px;font-weight:700}
+.sf-tracker{display:flex;gap:10px;align-items:center}
+.sf-stat{text-align:center}
+.sf-stat-val{font-size:13px;font-weight:700}
+.sf-stat-lbl{font-size:9px;color:var(--muted);text-transform:uppercase}
+.sf-vs{font-size:10px;color:var(--muted);font-weight:600}
+.panel-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:500;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.panel-overlay.open{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;width:42%;height:100vh;background:var(--white);z-index:600;box-shadow:-8px 0 40px rgba(0,0,0,0.15);transition:transform 0.3s ease;overflow-y:auto;transform:translateX(105%)}
+.panel.open{transform:translateX(0)}
+.panel-hdr{padding:20px 24px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center}
+.panel-title{font-size:17px;font-weight:700}
+.panel-close{background:rgba(255,255,255,0.15);border:none;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:16px;color:#fff;display:flex;align-items:center;justify-content:center}
+.panel-body{padding:20px 24px}
+.p-section{margin-bottom:20px}
+.p-section-title{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+.p-grid{display:flex;flex-wrap:wrap;gap:10px}
+.p-field{min-width:160px}.p-field.full{flex:1 1 100%}.p-field.half{flex:1 1 46%}
+.p-field label{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px;display:block}
+.p-field input,.p-field select{width:100%;padding:8px 11px;border-radius:8px;border:1px solid #ddd;font-size:13px;font-family:inherit;color:var(--navy);outline:none}
+.p-field input:focus,.p-field select:focus{border-color:var(--blueL);box-shadow:0 0 0 3px rgba(68,114,196,0.1)}
+.panel-footer{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-top:1px solid var(--border);position:sticky;bottom:0;background:var(--white);z-index:10}
+.btn-del{padding:9px 18px;border-radius:8px;border:1px solid #ffcdd2;background:#fff;color:var(--red);cursor:pointer;font-size:12px;font-weight:600;font-family:inherit}
+.btn-cancel{padding:9px 20px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#666;cursor:pointer;font-size:12px;font-weight:600;font-family:inherit}
+.btn-save{padding:9px 24px;border-radius:8px;border:none;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;cursor:pointer;font-size:12px;font-weight:700;font-family:inherit}
+.confirm-del{display:flex;gap:8px;align-items:center}
+.confirm-del span{font-size:12px;color:var(--red);font-weight:600}
+.btn-yes{padding:7px 14px;border-radius:6px;border:none;background:var(--red);color:#fff;cursor:pointer;font-size:11px;font-weight:700}
+.btn-no{padding:7px 14px;border-radius:6px;border:1px solid #ddd;background:#fff;color:#666;cursor:pointer;font-size:11px}
+.cal-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:180px}
+.cal-col{display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end}
+.cal-val{font-size:9px;font-weight:700}
+.cal-bar{width:100%;min-height:3px}
+.cal-month{font-size:10px;font-weight:600;color:var(--muted)}
+.card{background:var(--white);border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.05);border:1px solid var(--border);margin-bottom:14px}
+.card-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:12px}
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.top-item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #f5f5f5}
+.top-item:last-child{border-bottom:none}
+.top-rank{font-size:10px;color:#ccc;width:16px;font-weight:700}
+.top-name{font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.top-country{font-size:10px;color:var(--muted)}
+.top-amt{font-size:13px;font-weight:700;white-space:nowrap}
+.hidden{display:none!important}
+@media(max-width:1100px){.panel{width:60%}.content.panel-open{margin-right:62%}}
+@media(max-width:800px){.ov-grid{grid-template-columns:1fr}.panel{width:90%}.content.panel-open{margin-right:0}}
+</style>
+</head>
+<body>
+<div class="header"><div class="header-top"><div><div class="brand">OLALA!</div><h1>Payment Dashboard 2026</h1><div class="sub" id="subInfo"></div></div><div class="header-actions"><label class="rent-toggle" onclick="toggleRent()"><div class="toggle-track" id="rentToggle"><div class="toggle-knob"></div></div><span id="rentLabel">Rents ON</span></label><button class="btn-add" onclick="openPanel(null)">+ Add Deal</button>
+<button class="btn-add" style="background:var(--blueL)" onclick="loadFromSheet()" title="Refresh from Google Sheets">⟳ Sync</button></div></div><div class="tabs" id="tabs"></div></div>
+<div class="toolbar"><input class="search-input" id="searchBox" placeholder="Search deals..." oninput="render()"><div class="filter-wrap"><button class="filter-btn" id="fBtn" onclick="toggleFDD()"><span id="fLabel">Country</span></button><div class="filter-dd" id="fDD"></div></div><div class="counter" id="ctr"></div></div>
+<div class="content" id="content"></div>
+<div class="panel-overlay" id="panelOverlay" onclick="closePanel()"></div>
+<div class="panel" id="panel"><div class="panel-hdr"><div class="panel-title" id="panelTitle">Edit</div><button class="panel-close" onclick="closePanel()">&#10005;</button></div><div class="panel-body" id="panelBody"></div><div class="panel-footer" id="panelFooter"></div></div>
+<script>
+var CC={Portugal:"#006600",Greece:"#0D5EAF",Spain:"#C60B1E"};
+var CF={Portugal:"PT",Greece:"GR",Spain:"ES"};
+var CAT_COLORS={Rent:"#2E7D32",Mortgage:"#1565C0","Seller Finance":"#5E35B1"};
+var MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var COUNTRIES=["Portugal","Greece","Spain"];
+var TABS=[{id:"overview",label:"Overview"},{id:"rent",label:"Rent",cat:"Rent"},{id:"mortgage",label:"Mortgage",cat:"Mortgage"},{id:"sf",label:"Seller Finance",cat:"Seller Finance"},{id:"calendar",label:"Calendar"}];
+
+var API_URL="https://script.google.com/a/macros/olalahomes.com/s/AKfycbzkXoXAaHj5YM-aYABSL4qk4jgxJbKj9baePW4Zl42vXk4Af2HIDWA_MCQrQ9QoHOeB1Q/exec";
+var SYNCING=false;
+var SYNC_ICON=document.createElement("div");
+SYNC_ICON.id="syncStatus";
+SYNC_ICON.style.cssText="position:fixed;bottom:20px;right:20px;background:#1B2A4A;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;font-family:DM Sans,sans-serif;z-index:9999;display:none;box-shadow:0 4px 20px rgba(0,0,0,0.25)";
+document.body.appendChild(SYNC_ICON);
+
+function showSync(msg,color){SYNC_ICON.textContent=msg;SYNC_ICON.style.background=color||"#1B2A4A";SYNC_ICON.style.display="block"}
+function hideSync(){setTimeout(function(){SYNC_ICON.style.display="none"},2000)}
+
+var FIELD_MAP={"ID":"id","Category":"cat","Country":"country","Description":"desc","Company":"company","Owner":"owner","Frequency":"freq","Amount (EUR)":"amt","Retention (EUR)":"ret","Net (EUR)":"net","Annual (EUR)":"annual","Due":"due","Expiry":"expiry","Last Payment":"lastPmt","Bank":"bank","Loan Amount":"loanAmt","Interest Rate (%)":"rate","Outstanding":"outstanding","Payments Made":"pmtsMade","Payments Total":"pmtsTotal","Payments Remaining":"pmtsRemaining","Completed":"completed","Notes":"notes"};
+var REV_MAP={};for(var k in FIELD_MAP)REV_MAP[FIELD_MAP[k]]=k;
+
+function sheetRowToDeal(row){
+var d={};
+for(var h in row){
+var f=FIELD_MAP[h];
+if(f)d[f]=row[h];
+}
+d.id=parseInt(d.id)||0;
+d.amt=parseFloat(d.amt)||0;
+d.ret=parseFloat(d.ret)||0;
+d.loanAmt=d.loanAmt?parseFloat(d.loanAmt):null;
+d.rate=d.rate?parseFloat(d.rate):null;
+d.outstanding=d.outstanding?parseFloat(d.outstanding):null;
+d.pmtsMade=d.pmtsMade!==""&&d.pmtsMade!=null?parseInt(d.pmtsMade):null;
+d.pmtsTotal=d.pmtsTotal!==""&&d.pmtsTotal!=null?parseInt(d.pmtsTotal):null;
+d.pmtsRemaining=d.pmtsRemaining!==""&&d.pmtsRemaining!=null?parseInt(d.pmtsRemaining):null;
+d.completed=(d.completed==="Yes"||d.completed===true);
+if(d.cat==="Seller Finance")d.cat="SF";
+if(d.cat==="Mortgage")d.cat="MORT";
+d.expiry=d.expiry?String(d.expiry):"";
+d.lastPmt=d.lastPmt?String(d.lastPmt):"";
+d.owner=d.owner||"";d.bank=d.bank||"";
+return d;
+}
+
+function dealToSheetFields(deal){
+var f={};
+f[REV_MAP.cat]=deal.cat==="SF"?"Seller Finance":deal.cat==="MORT"?"Mortgage":deal.cat;
+f[REV_MAP.country]=deal.country;f[REV_MAP.desc]=deal.desc;f[REV_MAP.company]=deal.company;
+f[REV_MAP.owner]=deal.owner;f[REV_MAP.freq]=deal.freq;f[REV_MAP.amt]=deal.amt;f[REV_MAP.ret]=deal.ret||0;
+f[REV_MAP.due]=deal.due;f[REV_MAP.expiry]=deal.expiry;f[REV_MAP.lastPmt]=deal.lastPmt||"";
+f[REV_MAP.bank]=deal.bank||"";
+if(deal.loanAmt!=null)f[REV_MAP.loanAmt]=deal.loanAmt;
+if(deal.rate!=null)f[REV_MAP.rate]=deal.rate;
+if(deal.outstanding!=null)f[REV_MAP.outstanding]=deal.outstanding;
+if(deal.pmtsMade!=null)f[REV_MAP.pmtsMade]=deal.pmtsMade;
+if(deal.pmtsTotal!=null)f[REV_MAP.pmtsTotal]=deal.pmtsTotal;
+if(deal.pmtsRemaining!=null)f[REV_MAP.pmtsRemaining]=deal.pmtsRemaining;
+f[REV_MAP.completed]=deal.completed?"Yes":"No";
+return f;
+}
+
+function apiCall(action,payload,cb){
+showSync("⟳ Syncing...","#1565C0");
+var body=JSON.stringify({action:action,id:payload.id,fields:payload.fields?dealToSheetFields(payload.fields):undefined});
+fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:body,redirect:"follow"}).then(function(r){return r.json()}).then(function(j){
+if(j.success){showSync("✓ Saved","#2E7D32");hideSync();if(cb)cb(j)}
+else{showSync("✗ Error: "+(j.error||"Unknown"),"#C62828");hideSync()}
+}).catch(function(e){showSync("✗ Network error","#C62828");hideSync();console.error(e)})}
+
+function loadFromSheet(){
+showSync("Loading data...","#1565C0");
+fetch(API_URL+"?action=read",{redirect:"follow"}).then(function(r){return r.json()}).then(function(j){
+if(j.success&&j.data){
+DATA=j.data.map(sheetRowToDeal);
+DATA.forEach(function(d){d.net=d.amt-(d.ret||0);d.annual=d.freq==="Quarterly"?d.amt*4:d.amt*12});
+data=DATA.slice();
+nextId=Math.max.apply(null,DATA.map(function(d){return d.id}))+1;
+showSync("✓ Loaded "+DATA.length+" deals from Google Sheets","#2E7D32");hideSync();
+initTabs();initFDD();render()
+}else{showSync("✗ Load failed - using offline data","#E65100");hideSync();useFallback()}
+}).catch(function(e){console.error("Sheet load failed:",e);showSync("Using offline data","#E65100");hideSync();useFallback()})}
+
+function useFallback(){
+DATA.forEach(function(d){d.net=d.amt-(d.ret||0);d.annual=d.freq==="Quarterly"?d.amt*4:d.amt*12;d.owner=d.owner||"";d.bank=d.bank||"";d.expiry=d.expiry||"";d.completed=d.completed||false});
+data=DATA.slice();initTabs();initFDD();render()}
+
+var DATA=[
+{id:0,cat:"SF",country:"Portugal",desc:"S\u00e3o F\u00e9lix Management Agreement",company:"Colossal",owner:"Pedro Ferreira",freq:"Monthly",amt:28444,ret:0,due:"10th monthly",expiry:"2029-12-10",bank:"",pmtsMade:null,pmtsTotal:null,pmtsRemaining:46,lastPmt:"Dec 2029"},
+{id:1,cat:"SF",country:"Portugal",desc:"Almina Building Purchase",company:"Colossal",owner:"Juzzz Portugal",freq:"Quarterly",amt:17500,ret:0,due:"26/02-26/05-26/08-26/11",expiry:"2028-02-26",bank:"",pmtsRemaining:8,lastPmt:"Feb 2028"},
+{id:2,cat:"SF",country:"Portugal",desc:"Fine Arts + Cosme (Pensemverso)",company:"Meticuloso",owner:"Pensemverso",freq:"Monthly",amt:8000,ret:0,due:"31st monthly",expiry:"2027-02-01",bank:"",pmtsRemaining:12,lastPmt:"Feb 2027"},
+{id:3,cat:"SF",country:"Portugal",desc:"Fine Arts + Cosme (Justongs)",company:"Meticuloso",owner:"Justongs",freq:"Monthly",amt:5000,ret:0,due:"31st monthly",expiry:"2028-02-01",bank:"",pmtsRemaining:24,lastPmt:"Feb 2028"},
+{id:4,cat:"SF",country:"Portugal",desc:"Fine Arts + Cosme (Benjamins)",company:"Meticuloso",owner:"Carla Benjamins",freq:"Monthly",amt:334,ret:0,due:"31st monthly",expiry:"2027-02-01",bank:"",pmtsRemaining:12,lastPmt:"Feb 2027"},
+{id:5,cat:"SF",country:"Portugal",desc:"Equador 606",company:"Meticuloso",owner:"Rodrigo Rey",freq:"Monthly",amt:500,ret:0,due:"18th monthly",expiry:"2028-11-18",bank:"",pmtsRemaining:33,lastPmt:"Nov 2028"},
+{id:6,cat:"MORT",country:"Portugal",desc:"Financing Barreiro",company:"Meticuloso",owner:"",freq:"Monthly",amt:1223,ret:0,due:"7th monthly",expiry:"2036-12-07",bank:"Millennium BCP",loanAmt:230000,rate:4.05,outstanding:134280,pmtsMade:78,pmtsTotal:188,pmtsRemaining:110,lastPmt:"Dec 2036"},
+{id:7,cat:"MORT",country:"Portugal",desc:"Leasing Mercedes",company:"Colossal",owner:"",freq:"Monthly",amt:1567,ret:0,due:"12th monthly",expiry:"2028-06-12",bank:"Banco BPI",loanAmt:86915,rate:3.9,outstanding:40146,pmtsMade:30,pmtsTotal:56,pmtsRemaining:26,lastPmt:"Jun 2028"},
+{id:8,cat:"MORT",country:"Portugal",desc:"Financing Porto (Green House)",company:"Meticuloso",owner:"",freq:"Monthly",amt:1238,ret:0,due:"19th monthly",expiry:"2035-06-17",bank:"Millennium BCP",loanAmt:125000,rate:3.31,outstanding:122350,pmtsMade:2,pmtsTotal:101,pmtsRemaining:99,lastPmt:"Jun 2035"},
+{id:9,cat:"MORT",country:"Portugal",desc:"Financing Equador Penthouse",company:"Meticuloso",owner:"",freq:"Monthly",amt:2212,ret:0,due:"30th monthly",expiry:"2039-04-29",bank:"Banco BPI",loanAmt:300000,rate:3.88,outstanding:281161,pmtsMade:9,pmtsTotal:136,pmtsRemaining:127,lastPmt:"Apr 2039"},
+{id:10,cat:"MORT",country:"Portugal",desc:"Financing Vivenda Barbadinhos",company:"Meticuloso",owner:"",freq:"Monthly",amt:1475,ret:0,due:"30th monthly",expiry:"2039-04-29",bank:"Banco BPI",loanAmt:200000,rate:3.88,outstanding:187440,pmtsMade:9,pmtsTotal:136,pmtsRemaining:127,lastPmt:"Apr 2039"},
+{id:11,cat:"MORT",country:"Portugal",desc:"Financing Equador 201",company:"Meticuloso",owner:"",freq:"Monthly",amt:1263,ret:0,due:"30th monthly",expiry:"2035-05-30",bank:"Banco BPI",loanAmt:129000,rate:3.29,outstanding:126265,pmtsMade:2,pmtsTotal:102,pmtsRemaining:100,lastPmt:"May 2035"},
+{id:12,cat:"MORT",country:"Portugal",desc:"Financing Equador (Cascais)",company:"Meticuloso",owner:"",freq:"Monthly",amt:1142,ret:0,due:"2nd monthly",expiry:"2033-01-31",bank:"Novo Banco",loanAmt:100000,rate:4.0,outstanding:80730,pmtsMade:17,pmtsTotal:88,pmtsRemaining:71,lastPmt:"Jan 2033"},
+{id:13,cat:"Rent",country:"Portugal",desc:"Atlantic",company:"Colossal",owner:"Yi Long Jaw",freq:"Monthly",amt:1125,ret:375,due:"End of month",bank:""},
+{id:14,cat:"Rent",country:"Portugal",desc:"Navegantes",company:"Colossal",owner:"Tiago Miguel",freq:"Monthly",amt:1875,ret:0,due:"End of month",bank:""},
+{id:15,cat:"Rent",country:"Portugal",desc:"Olala Coral",company:"Colossal",owner:"Maria Rebelo de Andrade",freq:"Monthly",amt:750,ret:250,due:"End of month",bank:""},
+{id:16,cat:"Rent",country:"Portugal",desc:"Amarelo",company:"Colossal",owner:"Angela & Pedro Martinho",freq:"Monthly",amt:525,ret:175,due:"End of month",bank:""},
+{id:17,cat:"Rent",country:"Portugal",desc:"WE",company:"Colossal",owner:"Vasco Rodrigues Oliveira",freq:"Monthly",amt:1149,ret:383,due:"End of month",bank:""},
+{id:18,cat:"Rent",country:"Portugal",desc:"Ocean",company:"Colossal",owner:"Rebelo Leite Construcoes",freq:"Monthly",amt:1504,ret:0,due:"End of month",bank:""},
+{id:19,cat:"Rent",country:"Portugal",desc:"Rainbow",company:"Colossal",owner:"Joana Rodrigues",freq:"Monthly",amt:600,ret:200,due:"End of month",bank:""},
+{id:20,cat:"Rent",country:"Portugal",desc:"Equador Superior Suites",company:"Colossal",owner:"6 Apartment Owners",freq:"Monthly",amt:2565,ret:855,due:"End of month",bank:""},
+{id:21,cat:"Rent",country:"Portugal",desc:"Equador 1206",company:"Colossal",owner:"Sizhou Wang",freq:"Monthly",amt:525,ret:175,due:"End of month",bank:""},
+{id:22,cat:"Rent",country:"Portugal",desc:"Equador 403",company:"Colossal",owner:"Pedro Marques",freq:"Monthly",amt:563,ret:188,due:"End of month",bank:""},
+{id:23,cat:"Rent",country:"Portugal",desc:"Almina Restaurant Cascais",company:"Colossal",owner:"Almina Cascais",freq:"Monthly",amt:1350,ret:0,due:"End of month",bank:""},
+{id:24,cat:"Rent",country:"Portugal",desc:"Bay View",company:"Colossal",owner:"Bay View Owner",freq:"Monthly",amt:2625,ret:875,due:"End of month",bank:""},
+{id:25,cat:"Rent",country:"Portugal",desc:"Silva",company:"Colossal",owner:"Silva Owner",freq:"Monthly",amt:1500,ret:0,due:"End of month",bank:""},
+{id:26,cat:"Rent",country:"Portugal",desc:"Moinho da Campa Subleasing",company:"Colossal",owner:"",freq:"Monthly",amt:5000,ret:0,due:"End of month",bank:""},
+{id:27,cat:"Rent",country:"Portugal",desc:"Moinho da Campa",company:"Condado",owner:"",freq:"Monthly",amt:750,ret:0,due:"15th monthly",bank:""},
+{id:28,cat:"Rent",country:"Portugal",desc:"Office",company:"Colossal",owner:"",freq:"Monthly",amt:450,ret:0,due:"End of month",bank:""},
+{id:29,cat:"Rent",country:"Portugal",desc:"Equador 1004",company:"Colossal",owner:"",freq:"Monthly",amt:750,ret:0,due:"End of month",bank:""},
+{id:30,cat:"Rent",country:"Portugal",desc:"Equador 1105",company:"Colossal",owner:"",freq:"Monthly",amt:750,ret:0,due:"End of month",bank:""},
+{id:31,cat:"Rent",country:"Portugal",desc:"Equador 202",company:"Colossal",owner:"",freq:"Monthly",amt:750,ret:0,due:"End of month",bank:""},
+{id:32,cat:"Rent",country:"Portugal",desc:"Meeting Room",company:"Colossal",owner:"",freq:"Monthly",amt:450,ret:0,due:"End of month",bank:""},
+{id:33,cat:"Rent",country:"Portugal",desc:"Equador 404",company:"Colossal",owner:"",freq:"Monthly",amt:975,ret:0,due:"End of month",bank:""},
+{id:34,cat:"Rent",country:"Portugal",desc:"Equador 809",company:"Colossal",owner:"",freq:"Monthly",amt:375,ret:0,due:"End of month",bank:""},
+{id:35,cat:"Rent",country:"Portugal",desc:"Olala Luz",company:"Colossal",owner:"",freq:"Monthly",amt:375,ret:0,due:"End of month",bank:""},
+{id:36,cat:"Rent",country:"Portugal",desc:"Olala Boavista",company:"Colossal",owner:"",freq:"Monthly",amt:375,ret:0,due:"End of month",bank:""},
+{id:37,cat:"Rent",country:"Portugal",desc:"Equador Restaurant AH",company:"Colossal",owner:"",freq:"Monthly",amt:750,ret:0,due:"End of month",bank:""},
+{id:38,cat:"Rent",country:"Portugal",desc:"Jardim",company:"Colossal",owner:"",freq:"Monthly",amt:750,ret:0,due:"End of month",bank:""},
+{id:39,cat:"Rent",country:"Portugal",desc:"Santini",company:"Colossal",owner:"",freq:"Monthly",amt:675,ret:0,due:"End of month",bank:""},
+{id:40,cat:"Rent",country:"Portugal",desc:"Comfy",company:"Colossal",owner:"",freq:"Monthly",amt:1500,ret:0,due:"End of month",bank:""},
+{id:41,cat:"Rent",country:"Portugal",desc:"Equador Studio 206",company:"Colossal",owner:"",freq:"Monthly",amt:375,ret:0,due:"End of month",bank:""},
+{id:42,cat:"Rent",country:"Portugal",desc:"Equador Studio 204/205/207",company:"Colossal",owner:"",freq:"Monthly",amt:1125,ret:0,due:"End of month",bank:""},
+{id:43,cat:"Rent",country:"Portugal",desc:"Oriente",company:"Colossal",owner:"",freq:"Monthly",amt:4688,ret:0,due:"End of month",bank:""},
+{id:44,cat:"Rent",country:"Portugal",desc:"Equador 805",company:"Colossal",owner:"",freq:"Monthly",amt:375,ret:0,due:"End of month",bank:""},
+{id:45,cat:"Rent",country:"Portugal",desc:"Equador 1102",company:"Colossal",owner:"",freq:"Monthly",amt:375,ret:0,due:"End of month",bank:""},
+{id:46,cat:"Rent",country:"Portugal",desc:"Equador 1002",company:"Colossal",owner:"",freq:"Monthly",amt:375,ret:0,due:"End of month",bank:""},
+{id:47,cat:"Rent",country:"Portugal",desc:"Areias do Seixo",company:"Colossal",owner:"",freq:"Monthly",amt:300,ret:0,due:"End of month",bank:""},
+{id:48,cat:"Rent",country:"Portugal",desc:"Green House",company:"Colossal",owner:"",freq:"Monthly",amt:2000,ret:0,due:"End of month",bank:""},
+{id:49,cat:"Rent",country:"Portugal",desc:"Vivenda Barbadinhos",company:"Colossal",owner:"",freq:"Monthly",amt:2000,ret:0,due:"End of month",bank:""},
+{id:50,cat:"Rent",country:"Portugal",desc:"Penthouse",company:"Colossal",owner:"",freq:"Monthly",amt:7000,ret:0,due:"End of month",bank:""},
+{id:51,cat:"SF",country:"Greece",desc:"Omirou - Shop",company:"ADA",owner:"",freq:"Quarterly",amt:2938,ret:0,due:"13/3-13/6-13/9-13/12",expiry:"2026-03-11",pmtsRemaining:1,lastPmt:"Mar 2026"},
+{id:52,cat:"SF",country:"Greece",desc:"Omirou - 4th Floor",company:"ADA",owner:"",freq:"Quarterly",amt:3719,ret:0,due:"13/3-13/6-13/9-13/12",expiry:"2026-03-11",pmtsRemaining:1,lastPmt:"Mar 2026"},
+{id:53,cat:"SF",country:"Greece",desc:"Omirou - 3rd Floor",company:"ADA",owner:"",freq:"Quarterly",amt:6250,ret:0,due:"13/1-13/4-13/7-13/10",expiry:"2026-10-11",pmtsRemaining:3,lastPmt:"Oct 2026"},
+{id:54,cat:"SF",country:"Greece",desc:"Omirou - 5th Floor",company:"ADA",owner:"",freq:"Quarterly",amt:7188,ret:0,due:"13/1-13/4-13/7-13/10",expiry:"2026-10-11",pmtsRemaining:3,lastPmt:"Oct 2026"},
+{id:55,cat:"SF",country:"Greece",desc:"Omirou - 2nd Floor",company:"ADA",owner:"",freq:"Quarterly",amt:2875,ret:0,due:"13/1-13/4-13/7-13/10",expiry:"2026-10-11",pmtsRemaining:3,lastPmt:"Oct 2026"},
+{id:56,cat:"SF",country:"Greece",desc:"Germanikou",company:"ADA",owner:"",freq:"",amt:0,ret:0,due:"",expiry:"2024-06-09",completed:true},
+{id:57,cat:"SF",country:"Greece",desc:"Venizelou",company:"ADA",owner:"",freq:"",amt:0,ret:0,due:"",expiry:"2021-04-10",completed:true},
+{id:58,cat:"Rent",country:"Spain",desc:"Campalans",company:"RGMP",owner:"",freq:"Monthly",amt:776,ret:0,due:"30th monthly",bank:""},
+{id:59,cat:"Rent",country:"Spain",desc:"Sagrada Familia",company:"RGMP",owner:"",freq:"Monthly",amt:1698,ret:0,due:"Monthly",bank:""},
+{id:60,cat:"Rent",country:"Spain",desc:"Maria Aguilo",company:"RGMP",owner:"",freq:"Monthly",amt:1455,ret:0,due:"Monthly",bank:""},
+{id:61,cat:"Rent",country:"Spain",desc:"Santiago 2.2",company:"RGMP",owner:"",freq:"Monthly",amt:776,ret:0,due:"Monthly",bank:""},
+{id:62,cat:"Rent",country:"Spain",desc:"Santiago 2.3",company:"RGMP",owner:"",freq:"Monthly",amt:776,ret:0,due:"Monthly",bank:""},
+{id:63,cat:"Rent",country:"Spain",desc:"Moianes",company:"RGMP",owner:"",freq:"Monthly",amt:2000,ret:0,due:"Monthly",bank:""},
+{id:64,cat:"Rent",country:"Spain",desc:"Office + PK (Captain Arenas)",company:"RGMP",owner:"",freq:"Monthly",amt:2013,ret:0,due:"Monthly",bank:""},
+{id:65,cat:"Rent",country:"Spain",desc:"Urgell",company:"RGMP",owner:"",freq:"Monthly",amt:873,ret:0,due:"Monthly",bank:""},
+{id:66,cat:"Rent",country:"Spain",desc:"4 Apts Valencia",company:"RGMP",owner:"",freq:"Monthly",amt:3000,ret:0,due:"Monthly",bank:""},
+{id:67,cat:"Rent",country:"Spain",desc:"Hotel Granada",company:"Catarina",owner:"",freq:"Monthly",amt:5202,ret:0,due:"Monthly",bank:""},
+{id:68,cat:"SF",country:"Spain",desc:"Casanova Building (Rent)",company:"Mercurio",owner:"",freq:"Monthly",amt:8879,ret:0,due:"Monthly",bank:""},
+{id:69,cat:"SF",country:"Spain",desc:"Casanova Building (Mgmt)",company:"RGMP",owner:"",freq:"Monthly",amt:8160,ret:0,due:"Monthly",bank:""},
+{id:70,cat:"SF",country:"Spain",desc:"Casanova Payments",company:"Mercurio",owner:"",freq:"Monthly",amt:50000,ret:0,due:"Monthly",expiry:"2026-01-03",pmtsRemaining:0,lastPmt:"Jan 2026",completed:true},
+{id:71,cat:"Rent",country:"Spain",desc:"Benidorm Building",company:"",owner:"",freq:"Monthly",amt:23000,ret:0,due:"Monthly",bank:""},
+{id:72,cat:"Rent",country:"Spain",desc:"New Office",company:"Olala MNG",owner:"",freq:"Monthly",amt:7200,ret:0,due:"Monthly",bank:""},
+{id:73,cat:"SF",country:"Spain",desc:"Rent Calella",company:"Olala Properties",owner:"",freq:"Monthly",amt:6952,ret:0,due:"Monthly",bank:""},
+{id:74,cat:"Rent",country:"Spain",desc:"Rent Storage Madrid",company:"Catarina Inversiones",owner:"",freq:"Monthly",amt:686,ret:0,due:"Monthly",bank:""},
+{id:75,cat:"SF",country:"Spain",desc:"Rent Granada",company:"Catarina Inversiones",owner:"",freq:"Monthly",amt:5342,ret:0,due:"Monthly",bank:""},
+{id:76,cat:"SF",country:"Spain",desc:"Rent Salamanca",company:"Olala Properties",owner:"",freq:"Monthly",amt:15930,ret:0,due:"Monthly",bank:""},
+{id:77,cat:"SF",country:"Spain",desc:"Sardenya",company:"",owner:"",freq:"Monthly",amt:12000,ret:0,due:"Monthly",bank:""},
+{id:78,cat:"Rent",country:"Spain",desc:"Rent Salamanca (additional)",company:"Olala Properties",owner:"",freq:"Monthly",amt:643,ret:0,due:"Monthly",bank:""},
+{id:79,cat:"Rent",country:"Spain",desc:"Guitard 1.3+1.4+6.1+PK",company:"RGMP",owner:"",freq:"Monthly",amt:3060,ret:0,due:"Monthly",bank:""},
+{id:80,cat:"Rent",country:"Spain",desc:"Guitard 4.9+5.9+6.4",company:"RGMP",owner:"",freq:"Monthly",amt:3366,ret:0,due:"Monthly",bank:""},
+{id:81,cat:"Rent",country:"Spain",desc:"Teia and Gava",company:"RGMP",owner:"",freq:"Monthly",amt:15000,ret:0,due:"Monthly",bank:""},
+{id:82,cat:"Rent",country:"Spain",desc:"Deu X2",company:"RGMP",owner:"",freq:"Monthly",amt:2900,ret:0,due:"Monthly",bank:""}
+];
+
+DATA.forEach(function(d){d.net=d.amt-(d.ret||0);d.annual=d.freq==="Quarterly"?d.amt*4:d.amt*12;d.owner=d.owner||"";d.bank=d.bank||"";d.expiry=d.expiry||"";d.completed=d.completed||false});
+var data=DATA.slice(),tab="overview",countryFilter="all",showRent=true,nextId=200;
+var openCountries={Portugal:true,Greece:false,Spain:false};
+function fmt(n){return(n==null||isNaN(n)?0:n).toLocaleString("en",{maximumFractionDigits:0})+" \u20ac"}
+function fmtK(n){var v=n||0;return v>=1000?(v/1000).toFixed(v>=10000?0:1)+"K":v+" \u20ac"}
+function pct(a,b){return b>0?Math.round((a/b)*100):0}
+function esc(s){return(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function catLabel(c){if(c==="MORT")return"Mortgage";if(c==="SF")return"Seller Finance";return c}
+function catClass(c){if(c==="Rent")return"cat-rent";if(c==="MORT")return"cat-mort";return"cat-sf"}
+
+function getFiltered(){
+var d=data.slice();
+if(!showRent&&(tab==="overview"||tab==="calendar"))d=d.filter(function(x){return x.cat!=="Rent"});
+if(tab==="rent")d=d.filter(function(x){return x.cat==="Rent"});
+else if(tab==="mortgage")d=d.filter(function(x){return x.cat==="MORT"});
+else if(tab==="sf")d=d.filter(function(x){return x.cat==="SF"});
+if(countryFilter!=="all")d=d.filter(function(x){return x.country===countryFilter});
+var s=(document.getElementById("searchBox").value||"").toLowerCase();
+if(s)d=d.filter(function(x){return x.desc.toLowerCase().indexOf(s)>=0||x.company.toLowerCase().indexOf(s)>=0||x.owner.toLowerCase().indexOf(s)>=0||x.country.toLowerCase().indexOf(s)>=0});
+return d}
+
+function getStats(f){var tm=0,tn=0,ta=0,tr=0;for(var i=0;i<f.length;i++){tm+=f[i].amt;tn+=f[i].net;ta+=f[i].annual;tr+=(f[i].ret||0)}return{tm:tm,tn:tn,ta:ta,tr:tr,count:f.length}}
+
+function initTabs(){var h="";for(var i=0;i<TABS.length;i++){var t=TABS[i];var col=t.cat?CAT_COLORS[t.cat]:"#fff";h+='<button class="tab-btn'+(tab===t.id?" active":"")+'" onclick="switchTab(\''+t.id+'\')">';if(t.cat)h+='<span class="tab-icon" style="background:'+col+'"></span>';h+=t.label+"</button>"}document.getElementById("tabs").innerHTML=h}
+
+function initFDD(){var items=[{id:"all",label:"All Countries"}];for(var i=0;i<COUNTRIES.length;i++)items.push({id:COUNTRIES[i],label:COUNTRIES[i]});var h="";for(var i=0;i<items.length;i++){var f=items[i];var cnt=f.id!=="all"?data.filter(function(d){return d.country===f.id}).length:"";h+='<button class="'+(countryFilter===f.id?"sel":"")+'" onclick="setCountry(\''+f.id+'\')">'+f.label+(cnt?'<span class="cnt">'+cnt+"</span>":"")+"</button>"}document.getElementById("fDD").innerHTML=h;var btn=document.getElementById("fBtn");var lbl=document.getElementById("fLabel");if(countryFilter!=="all"){btn.classList.add("active");lbl.textContent=countryFilter}else{btn.classList.remove("active");lbl.textContent="Country"}}
+
+function toggleFDD(){document.getElementById("fDD").classList.toggle("open")}
+function setCountry(c){countryFilter=c;document.getElementById("fDD").classList.remove("open");initFDD();render()}
+function switchTab(t){tab=t;initTabs();render()}
+function toggleRent(){showRent=!showRent;document.getElementById("rentToggle").classList.toggle("on",showRent);document.getElementById("rentLabel").textContent=showRent?"Rents ON":"Rents OFF";render()}
+function toggleCountry(c){openCountries[c]=!openCountries[c];render()}
+document.addEventListener("click",function(e){if(!e.target.closest(".filter-wrap"))document.getElementById("fDD").classList.remove("open")});
+
+function miniAmortSVG(d){if(!d.loanAmt||!d.outstanding||!d.pmtsMade||!d.pmtsTotal)return"";var w=100,h=32,pts=[];var bal=d.loanAmt,mp=d.amt,n=d.pmtsTotal;for(var i=0;i<=n;i++){var x=(i/n)*w;var y=h-(bal/d.loanAmt)*h;pts.push(x.toFixed(1)+","+y.toFixed(1));bal=Math.max(0,bal-mp*0.6)}var now=(d.pmtsMade/n)*w;return'<svg class="mini-chart" viewBox="0 0 '+w+" "+h+'" xmlns="http://www.w3.org/2000/svg"><polyline points="'+pts.join(" ")+'" fill="none" stroke="#4472C4" stroke-width="1.5"/><line x1="'+now.toFixed(1)+'" y1="0" x2="'+now.toFixed(1)+'" y2="'+h+'" stroke="#C62828" stroke-width="1" stroke-dasharray="2,2"/><circle cx="'+now.toFixed(1)+'" cy="'+(h-(d.outstanding/d.loanAmt)*h).toFixed(1)+'" r="2.5" fill="#C62828"/></svg>'}
+
+function sfTracker(d){if(d.completed)return'<span class="cat-badge cat-done">Completed</span>';var rem=d.pmtsRemaining||0;if(rem>0)return'<div class="remaining"><b>'+rem+"</b> remaining</div>";return'<span style="color:#ccc">\u2014</span>'}
+
+function kpiCard(label,val,sub,color){return'<div class="kpi" style="border-top-color:'+color+'"><div class="kpi-label">'+label+'</div><div class="kpi-val">'+val+"</div>"+(sub?'<div class="kpi-sub">'+sub+"</div>":"")+"</div>"}
+
+function render(){var f=getFiltered(),st=getStats(f);var rc=data.filter(function(d){return d.cat==="Rent"}).length;var mc=data.filter(function(d){return d.cat==="MORT"}).length;var sc=data.filter(function(d){return d.cat==="SF"}).length;document.getElementById("subInfo").textContent=data.length+" deals \u00b7 "+rc+" rent \u00b7 "+mc+" mortgage \u00b7 "+sc+" seller finance";document.getElementById("ctr").textContent=st.count+" deals shown";var el=document.getElementById("content");if(tab==="overview")renderOverview(el,f,st);else if(tab==="rent")renderRent(el,f,st);else if(tab==="mortgage")renderMortgage(el,f,st);else if(tab==="sf")renderSF(el,f,st);else if(tab==="calendar")renderCalendar(el,f,st)}
+
+function renderOverview(el,f,st){var rT=0,mT=0,sT=0,lo=0;for(var i=0;i<f.length;i++){if(f[i].cat==="Rent")rT+=f[i].amt;else if(f[i].cat==="MORT"){mT+=f[i].amt;lo+=(f[i].outstanding||0)}else sT+=f[i].amt}var h='<div class="kpi-grid">'+kpiCard("Total Monthly",fmt(st.tm),st.count+" obligations","#1B2A4A")+kpiCard("Rent",fmt(rT),"Operational costs","#2E7D32")+kpiCard("Mortgage",fmt(mT),"Bank debt service","#1565C0")+kpiCard("Seller Finance",fmt(sT),"Direct payments","#5E35B1")+kpiCard("Outstanding Loans",fmt(lo),"Mortgage balance","#C62828")+kpiCard("Annual",fmt(st.ta),"Projected full year","#F57F17")+"</div>";
+h+='<div class="ov-grid">';
+var cats=["Rent","Mortgage","Seller Finance"],catK={Rent:"Rent",Mortgage:"MORT","Seller Finance":"SF"};
+h+='<div class="card"><div class="card-title">By Category</div>';for(var i=0;i<cats.length;i++){var amt=0;for(var j=0;j<f.length;j++){if(catLabel(f[j].cat)===cats[i])amt+=f[j].amt}var p=st.tm>0?pct(amt,st.tm):0;h+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f5f5f5"><span class="cat-badge '+catClass(catK[cats[i]])+'">'+cats[i]+'</span><div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:'+p+'%;height:100%;background:'+CAT_COLORS[cats[i]]+';border-radius:4px"></div></div><span style="font-size:13px;font-weight:700;min-width:80px;text-align:right">'+fmt(amt)+'</span><span style="font-size:11px;color:#aaa;min-width:35px">'+p+"%</span></div>"}h+="</div>";
+h+='<div class="card"><div class="card-title">By Country</div>';for(var i=0;i<COUNTRIES.length;i++){var c=COUNTRIES[i],amt=0;for(var j=0;j<f.length;j++){if(f[j].country===c)amt+=f[j].amt}var p=st.tm>0?pct(amt,st.tm):0;h+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f5f5f5"><span style="font-size:13px;font-weight:700;color:'+CC[c]+';min-width:24px">'+CF[c]+'</span><span style="font-size:13px;min-width:70px">'+c+'</span><div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden"><div style="width:'+p+'%;height:100%;background:'+CC[c]+';border-radius:4px"></div></div><span style="font-size:13px;font-weight:700;min-width:80px;text-align:right">'+fmt(amt)+"</span></div>"}h+="</div>";
+var top=f.slice().sort(function(a,b){return b.amt-a.amt}).slice(0,10);h+='<div class="card"><div class="card-title">Top 10 Payments</div>';for(var i=0;i<top.length;i++){var d=top[i];h+='<div class="top-item"><span class="top-rank">'+(i+1)+'</span><div style="flex:1;min-width:0"><div class="top-name">'+esc(d.desc)+'</div><div class="top-country">'+d.country+" \u00b7 "+catLabel(d.cat)+'</div></div><div class="top-amt">'+fmt(d.amt)+"</div></div>"}h+="</div>";
+var byCo={};for(var i=0;i<f.length;i++){if(f[i].company)byCo[f[i].company]=(byCo[f[i].company]||0)+f[i].amt}var coArr=Object.keys(byCo).map(function(k){return{n:k,v:byCo[k]}}).sort(function(a,b){return b.v-a.v}).slice(0,10);h+='<div class="card"><div class="card-title">By Company</div>';for(var i=0;i<coArr.length;i++){var p=st.tm>0?pct(coArr[i].v,st.tm):0;h+='<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #f5f5f5"><span style="font-size:12px;flex:1">'+esc(coArr[i].n)+'</span><div style="width:100px;height:6px;background:#f0f0f0;border-radius:3px;overflow:hidden"><div style="width:'+p+'%;height:100%;background:var(--blueL);border-radius:3px"></div></div><span style="font-size:12px;font-weight:700;min-width:70px;text-align:right">'+fmt(coArr[i].v)+"</span></div>"}h+="</div></div>";el.innerHTML=h}
+
+function renderRent(el,f,st){var h='<div class="kpi-grid">'+kpiCard("Monthly Total",fmt(st.tm),st.count+" properties","#2E7D32")+kpiCard("Retention",fmt(st.tr),"Held back","#E65100")+kpiCard("Net Payment",fmt(st.tn),"After retention","#1565C0")+kpiCard("Annual",fmt(st.ta),"Projected","#F57F17")+"</div>";for(var ci=0;ci<COUNTRIES.length;ci++){var country=COUNTRIES[ci];var items=f.filter(function(d){return d.country===country});if(!items.length)continue;var cT=0,cN=0,cR=0;for(var i=0;i<items.length;i++){cT+=items[i].amt;cN+=items[i].net;cR+=(items[i].ret||0)}var op=openCountries[country];h+='<div class="country-group"><div class="country-hdr" onclick="toggleCountry(\''+country+'\')"><div class="country-bar" style="background:'+CC[country]+'"></div><span style="font-weight:700;color:'+CC[country]+';font-size:13px;min-width:22px">'+CF[country]+'</span><span class="country-name">'+country+'</span><div class="country-stats"><div class="cs-item"><div class="cs-lbl">Deals</div><div class="cs-val">'+items.length+'</div></div><div class="cs-item"><div class="cs-lbl">Monthly</div><div class="cs-val" style="color:'+CC[country]+'">'+fmt(cT)+'</div></div><div class="cs-item"><div class="cs-lbl">Net</div><div class="cs-val" style="color:var(--green)">'+fmt(cN)+'</div></div></div><span class="chevron'+(op?" open":"")+'">&#9660;</span></div><div class="country-body'+(op?" open":"")+'"><table><thead><tr><th>Description</th><th>Company</th><th>Owner</th><th class="r">Payment</th><th class="r">Retention</th><th class="r">Net</th><th>Due</th></tr></thead><tbody>';for(var i=0;i<items.length;i++){var d=items[i];h+='<tr onclick="openPanel('+d.id+')"><td style="font-weight:600">'+esc(d.desc)+'</td><td style="color:#5A6B7F">'+esc(d.company)+'</td><td style="color:#5A6B7F;font-size:12px">'+esc(d.owner)+'</td><td style="text-align:right;font-weight:600">'+fmt(d.amt)+'</td><td style="text-align:right;color:'+(d.ret>0?"var(--orange)":"#ccc")+'">'+(d.ret>0?fmt(d.ret):"\u2014")+'</td><td style="text-align:right;font-weight:600;color:var(--green)">'+fmt(d.net)+'</td><td style="font-size:12px;color:#5A6B7F">'+esc(d.due)+"</td></tr>"}h+='</tbody><tfoot><tr><td colspan="3">'+country+" ("+items.length+')</td><td style="text-align:right">'+fmt(cT)+'</td><td style="text-align:right;color:var(--orange)">'+fmt(cR)+'</td><td style="text-align:right;color:var(--green)">'+fmt(cN)+"</td><td></td></tr></tfoot></table></div></div>"}h+='<div class="grand-total"><div class="gt-label">Total ('+st.count+')</div><div class="gt-stats"><div><div class="gt-item-lbl">Monthly</div><div class="gt-item-val">'+fmt(st.tm)+'</div></div><div><div class="gt-item-lbl">Net</div><div class="gt-item-val" style="color:#66BB6A">'+fmt(st.tn)+'</div></div><div><div class="gt-item-lbl">Annual</div><div class="gt-item-val">'+fmt(st.ta)+"</div></div></div></div>";el.innerHTML=h}
+
+function renderMortgage(el,f,st){var tl=0,to=0,sr=0,cnt=0;for(var i=0;i<f.length;i++){tl+=(f[i].loanAmt||0);to+=(f[i].outstanding||0);if(f[i].rate){sr+=f[i].rate;cnt++}}var h='<div class="kpi-grid">'+kpiCard("Loan Portfolio",fmt(tl),"Total borrowed","#1565C0")+kpiCard("Outstanding",fmt(to),tl>0?pct(to,tl)+"% remaining":"","#C62828")+kpiCard("Paid Down",fmt(tl-to),tl>0?pct(tl-to,tl)+"%":"","#2E7D32")+kpiCard("Monthly Service",fmt(st.tm),f.length+" loans","#F57F17")+kpiCard("Avg Rate",cnt>0?(sr/cnt).toFixed(2)+"%":"-","","#E65100")+kpiCard("Annual Cost",fmt(st.ta),"Debt service","#5E35B1")+"</div>";h+='<div style="background:var(--white);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.05);border:1px solid var(--border);overflow:auto"><table><thead><tr><th>Description</th><th>Bank</th><th class="r">Loan Amt</th><th class="r">Rate</th><th class="r">Outstanding</th><th class="r">Monthly</th><th>Amortization</th><th>Progress</th></tr></thead><tbody>';for(var i=0;i<f.length;i++){var d=f[i];var rc=d.rate?(d.rate>3.5?"var(--red)":"var(--green)"):"#ccc";var p=d.loanAmt&&d.outstanding?pct(d.loanAmt-d.outstanding,d.loanAmt):0;h+='<tr onclick="openPanel('+d.id+')"><td style="font-weight:600">'+esc(d.desc)+'<div style="font-size:11px;color:#aaa">'+d.country+'</div></td><td style="color:#5A6B7F;font-size:12px">'+esc(d.bank)+'</td><td style="text-align:right">'+(d.loanAmt?fmt(d.loanAmt):"-")+'</td><td style="text-align:right;font-weight:700;color:'+rc+'">'+(d.rate?d.rate+"%":"-")+'</td><td style="text-align:right;font-weight:600">'+(d.outstanding?fmt(d.outstanding):"-")+'</td><td style="text-align:right;font-weight:700">'+fmt(d.amt)+"</td><td>"+miniAmortSVG(d)+"</td><td>"+(d.pmtsMade!=null&&d.pmtsTotal?'<div class="progress-wrap"><div class="progress-text">'+d.pmtsMade+' <span>of</span> '+d.pmtsTotal+'</div><div class="progress-bar"><div class="progress-fill" style="width:'+p+'%;background:var(--blueL)"></div></div></div>':'<span style="color:#ccc">\u2014</span>')+"</td></tr>"}h+="</tbody></table></div>";el.innerHTML=h}
+
+function renderSF(el,f,st){var active=f.filter(function(d){return!d.completed});var done=f.filter(function(d){return d.completed});var stA=getStats(active);var h='<div class="kpi-grid">'+kpiCard("Active Deals",stA.count+"","Monthly: "+fmt(stA.tm),"#5E35B1")+kpiCard("Monthly Outflow",fmt(stA.tm),"Seller payments","#1565C0")+kpiCard("Annual Commitment",fmt(stA.ta),"Projected","#F57F17")+kpiCard("Completed",done.length+"","Fully paid","#2E7D32")+"</div>";h+='<div style="background:var(--white);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.05);border:1px solid var(--border);overflow:auto"><table><thead><tr><th>Description</th><th>Country</th><th>Company</th><th>Freq</th><th class="r">Payment</th><th class="r">Annual</th><th>Due</th><th>Expiry</th><th>Status</th></tr></thead><tbody>';for(var i=0;i<active.length;i++){var d=active[i];h+='<tr onclick="openPanel('+d.id+')"><td style="font-weight:600">'+esc(d.desc)+'</td><td><span style="color:'+CC[d.country]+';font-weight:700;font-size:12px">'+CF[d.country]+"</span> "+d.country+'</td><td style="color:#5A6B7F">'+esc(d.company)+'</td><td style="font-size:12px;color:var(--muted)">'+esc(d.freq)+'</td><td style="text-align:right;font-weight:700">'+fmt(d.amt)+'</td><td style="text-align:right">'+fmt(d.annual)+'</td><td style="font-size:12px;color:#5A6B7F">'+esc(d.due)+'</td><td style="font-size:12px">'+(d.expiry||"\u2014")+"</td><td>"+sfTracker(d)+"</td></tr>"}if(done.length>0){h+='<tr><td colspan="9" style="background:#F8F9FB;font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:12px">Completed ('+done.length+")</td></tr>";for(var i=0;i<done.length;i++){var d=done[i];h+='<tr style="opacity:0.5" onclick="openPanel('+d.id+')"><td style="font-weight:500">'+esc(d.desc)+"</td><td>"+d.country+"</td><td>"+esc(d.company)+'</td><td></td><td style="text-align:right">\u2014</td><td style="text-align:right">\u2014</td><td></td><td>'+(d.expiry||"")+'</td><td><span class="cat-badge cat-done">Done</span></td></tr>'}}h+="</tbody></table></div>";el.innerHTML=h}
+
+function renderCalendar(el,f,st){var m=[0,0,0,0,0,0,0,0,0,0,0,0];var mR=[0,0,0,0,0,0,0,0,0,0,0,0],mM=[0,0,0,0,0,0,0,0,0,0,0,0],mS=[0,0,0,0,0,0,0,0,0,0,0,0];for(var i=0;i<f.length;i++){var d=f[i];var arr=d.cat==="Rent"?mR:d.cat==="MORT"?mM:mS;if(d.freq==="Quarterly"&&d.due&&d.due.indexOf("/")>=0){var parts=d.due.split("-");for(var j=0;j<parts.length;j++){var pp=parts[j].trim().split("/");if(pp.length>=2){var mi=parseInt(pp[1])-1;if(mi>=0&&mi<12){m[mi]+=d.amt;arr[mi]+=d.amt}}}}else{for(var j=0;j<12;j++){m[j]+=d.amt;arr[j]+=d.amt}}}var mx=Math.max.apply(null,m)||1;var h='<div class="card"><div class="card-title">Monthly Payment Outflow 2026</div><div class="cal-grid">';for(var i=0;i<12;i++){var rH=mx>0?(mR[i]/mx)*150:0,mH2=mx>0?(mM[i]/mx)*150:0,sH=mx>0?(mS[i]/mx)*150:0;h+='<div class="cal-col"><div class="cal-val">'+fmtK(m[i])+'</div><div style="width:100%;display:flex;flex-direction:column;gap:1px"><div class="cal-bar" style="height:'+Math.max(sH,1)+'px;background:var(--cSF);border-radius:4px 4px 0 0"></div><div class="cal-bar" style="height:'+Math.max(mH2,1)+'px;background:var(--cMort)"></div><div class="cal-bar" style="height:'+Math.max(rH,1)+'px;background:var(--cRent)"></div></div><div class="cal-month">'+MO[i]+"</div></div>"}h+='</div><div style="display:flex;gap:16px;margin-top:10px;justify-content:center"><div style="display:flex;align-items:center;gap:4px;font-size:11px"><span style="width:10px;height:10px;border-radius:2px;background:var(--cRent);display:inline-block"></span>Rent</div><div style="display:flex;align-items:center;gap:4px;font-size:11px"><span style="width:10px;height:10px;border-radius:2px;background:var(--cMort);display:inline-block"></span>Mortgage</div><div style="display:flex;align-items:center;gap:4px;font-size:11px"><span style="width:10px;height:10px;border-radius:2px;background:var(--cSF);display:inline-block"></span>Seller Finance</div></div></div>';el.innerHTML=h}
+var panelOpen=false;
+function openPanel(id){
+var isNew=id===null;
+var d;
+if(isNew){d={cat:"Rent",country:"Portugal",desc:"",company:"",owner:"",freq:"Monthly",amt:0,ret:0,due:"",expiry:"",bank:"",pmtsMade:null,pmtsTotal:null,pmtsRemaining:null,lastPmt:"",loanAmt:null,rate:null,outstanding:null,completed:false}}
+else{d=null;for(var i=0;i<data.length;i++){if(data[i].id===id){d=data[i];break}}if(!d)return}
+document.getElementById("panelTitle").textContent=isNew?"Add New Deal":"Edit: "+d.desc;
+var isMort=d.cat==="MORT";
+var isSF=d.cat==="SF";
+function opt(arr,sel){var o="";for(var i=0;i<arr.length;i++)o+="<option"+(arr[i]===sel?" selected":"")+">"+esc(arr[i])+"</option>";return o}
+var catOpts='<option value="Rent"'+(d.cat==="Rent"?" selected":"")+'>Rent</option><option value="MORT"'+(d.cat==="MORT"?" selected":"")+'>Mortgage</option><option value="SF"'+(d.cat==="SF"?" selected":"")+'>Seller Finance</option>';
+var h='<div class="p-section"><div class="p-section-title">Classification</div><div class="p-grid">'
++'<div class="p-field half"><label>Category</label><select id="p_cat" onchange="panelCatChange()">'+catOpts+'</select></div>'
++'<div class="p-field half"><label>Country</label><select id="p_country">'+opt(COUNTRIES,d.country)+'</select></div>'
++'</div></div>'
++'<div class="p-section"><div class="p-section-title">Details</div><div class="p-grid">'
++'<div class="p-field full"><label>Description</label><input id="p_desc" value="'+esc(d.desc)+'"></div>'
++'<div class="p-field half"><label>Company</label><input id="p_company" value="'+esc(d.company)+'"></div>'
++'<div class="p-field half"><label>Owner</label><input id="p_owner" value="'+esc(d.owner)+'"></div>'
++'</div></div>'
++'<div class="p-section"><div class="p-section-title">Payment</div><div class="p-grid">'
++'<div class="p-field half"><label>Amount (\u20ac)</label><input id="p_amt" type="number" value="'+d.amt+'"></div>'
++'<div class="p-field half"><label>Retention (\u20ac)</label><input id="p_ret" type="number" value="'+(d.ret||0)+'"></div>'
++'<div class="p-field half"><label>Frequency</label><select id="p_freq">'+opt(["Monthly","Quarterly"],d.freq)+'</select></div>'
++'<div class="p-field half"><label>Due</label><input id="p_due" value="'+esc(d.due)+'"></div>'
++'<div class="p-field half"><label>Expiry</label><input id="p_expiry" type="date" value="'+esc(d.expiry)+'"></div>'
++'<div class="p-field half"><label>Last Payment</label><input id="p_lastPmt" value="'+esc(d.lastPmt||"")+'"></div>'
++'</div></div>';
+h+='<div class="p-section" id="p_mortSection" style="'+(isMort?"":"display:none")+'">'
++'<div class="p-section-title">Loan Details</div><div class="p-grid">'
++'<div class="p-field half"><label>Bank</label><input id="p_bank" value="'+esc(d.bank||"")+'"></div>'
++'<div class="p-field half"><label>Loan Amount</label><input id="p_loanAmt" type="number" value="'+(d.loanAmt||"")+'"></div>'
++'<div class="p-field half"><label>Rate (%)</label><input id="p_rate" type="number" step="0.01" value="'+(d.rate||"")+'"></div>'
++'<div class="p-field half"><label>Outstanding</label><input id="p_outstanding" type="number" value="'+(d.outstanding||"")+'"></div>'
++'<div class="p-field half"><label>Payments Made</label><input id="p_pmtsMade" type="number" value="'+(d.pmtsMade!=null?d.pmtsMade:"")+'"></div>'
++'<div class="p-field half"><label>Total Payments</label><input id="p_pmtsTotal" type="number" value="'+(d.pmtsTotal!=null?d.pmtsTotal:"")+'"></div>'
++'</div></div>';
+h+='<div class="p-section" id="p_sfSection" style="'+(isSF?"":"display:none")+'">'
++'<div class="p-section-title">Seller Finance Tracking</div><div class="p-grid">'
++'<div class="p-field half"><label>Payments Remaining</label><input id="p_pmtsRemaining" type="number" value="'+(d.pmtsRemaining!=null?d.pmtsRemaining:"")+'"></div>'
++'<div class="p-field half"><label>Completed?</label><select id="p_completed"><option value="no"'+(d.completed?"":" selected")+'>No</option><option value="yes"'+(d.completed?" selected":"")+'>Yes</option></select></div>'
++'</div></div>';
+document.getElementById("panelBody").innerHTML=h;
+var fh='<div id="delArea">'+(isNew?"":"<button class=\"btn-del\" onclick=\"confirmDel("+d.id+")\">Delete</button>")+'</div>'
++'<div style="display:flex;gap:8px"><button class="btn-cancel" onclick="closePanel()">Cancel</button>'
++'<button class="btn-save" onclick="savePanel('+(isNew?"null":d.id)+')">'+(isNew?"Add":"Save")+"</button></div>";
+document.getElementById("panelFooter").innerHTML=fh;
+if(!panelOpen){
+panelOpen=true;
+document.getElementById("panel").classList.add("open");
+document.getElementById("panelOverlay").classList.add("open");
+document.getElementById("content").classList.add("panel-open");
+}
+}
+
+function panelCatChange(){
+var c=document.getElementById("p_cat").value;
+document.getElementById("p_mortSection").style.display=c==="MORT"?"":"none";
+document.getElementById("p_sfSection").style.display=c==="SF"?"":"none";
+}
+
+function closePanel(){
+panelOpen=false;
+document.getElementById("panel").classList.remove("open");
+document.getElementById("panelOverlay").classList.remove("open");
+document.getElementById("content").classList.remove("panel-open");
+document.getElementById("panelBody").innerHTML="";
+document.getElementById("panelFooter").innerHTML="";
+}
+
+function savePanel(id){
+function g(k){var el=document.getElementById("p_"+k);return el?el.value:""}
+function gn(k){var v=parseFloat(g(k));return isNaN(v)?null:v}
+function gi(k){var v=parseInt(g(k));return isNaN(v)?null:v}
+var cat=g("cat");
+var deal={
+cat:cat,country:g("country"),desc:g("desc"),company:g("company"),owner:g("owner"),
+freq:g("freq"),amt:gn("amt")||0,ret:gn("ret")||0,due:g("due"),expiry:g("expiry"),
+bank:cat==="MORT"?g("bank"):"",lastPmt:g("lastPmt")||"",
+loanAmt:cat==="MORT"?gn("loanAmt"):null,
+rate:cat==="MORT"?gn("rate"):null,
+outstanding:cat==="MORT"?gn("outstanding"):null,
+pmtsMade:cat==="MORT"?gi("pmtsMade"):null,
+pmtsTotal:cat==="MORT"?gi("pmtsTotal"):null,
+pmtsRemaining:cat==="SF"?gi("pmtsRemaining"):null,
+completed:cat==="SF"?g("completed")==="yes":false
+};
+deal.net=deal.amt-(deal.ret||0);
+deal.annual=deal.freq==="Quarterly"?deal.amt*4:deal.amt*12;
+if(id===null){deal.id=nextId++;data.push(deal);apiCall("add",{fields:deal},function(r){if(r.id){deal.id=r.id;nextId=r.id+1}})}
+else{deal.id=id;for(var i=0;i<data.length;i++){if(data[i].id===id){data[i]=deal;break}}apiCall("update",{id:id,fields:deal})}
+closePanel();initFDD();render();
+}
+
+function confirmDel(id){
+document.getElementById("delArea").innerHTML='<div class="confirm-del"><span>Delete?</span><button class="btn-yes" onclick="deleteDeal('+id+')">Yes</button><button class="btn-no" onclick="openPanel('+id+')">No</button></div>';
+}
+
+function deleteDeal(id){
+apiCall("delete",{id:id});
+data=data.filter(function(d){return d.id!==id});
+closePanel();initFDD();render();
+}
+
+document.getElementById("rentToggle").classList.add("on");
+loadFromSheet();
+</script></body></html>
